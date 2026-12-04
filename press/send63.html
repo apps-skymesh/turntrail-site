@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Send screenshots</title>
+<p id="s">Sending…</p>
+<script>
+const names=["01-home.png","02-level-midrun.png","03-repair.png","04-win.png","05-workshop.png","06-daily.png"];
+(async()=>{
+  const files=[];
+  for(const n of names){const b=await (await fetch("63/"+n)).arrayBuffer();files.push({name:n,buf:b});}
+  if(window.opener){window.opener.postMessage({turntrailShots:files},"https://appstoreconnect.apple.com");document.getElementById("s").textContent="Sent "+files.length+" files. You can close this tab.";}
+  else document.getElementById("s").textContent="No opener window.";
+})();
+</script>
